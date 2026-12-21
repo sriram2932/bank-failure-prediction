@@ -1,0 +1,37 @@
+Banks: 1500 made up sample banks, 230 failed (15.3%).
+Split: 900 train, 300 validation, 300 test, stratified so each part has the same failure rate.
+
+Candidates (5-fold cross-validation on train, then validation):
+  logistic_regression    CV PR-AUC 0.801 (+/- 0.048)   validation PR-AUC 0.813   ROC-AUC 0.945   Brier 0.063
+  random_forest          CV PR-AUC 0.761 (+/- 0.051)   validation PR-AUC 0.759   ROC-AUC 0.925   Brier 0.073
+  gradient_boosting      CV PR-AUC 0.753 (+/- 0.062)   validation PR-AUC 0.700   ROC-AUC 0.912   Brier 0.088
+
+Winner on validation PR-AUC: logistic_regression. Alert threshold from validation: 0.28.
+Refit on train plus validation, then scored on the test set once:
+  Test PR-AUC 0.857 (baseline 0.153)
+  Test ROC-AUC 0.947
+  Test Brier 0.053 (baseline 0.130)
+  At the alert threshold: precision 0.679, recall 0.783, F1 0.727.
+  Caught 36 of 46 failures, with 17 false alarms.
+  Saying every bank survives would be 84.7% accurate and catch nothing, which is why accuracy is not the headline number.
+
+What the model leans on (permutation importance on validation, PR-AUC drop):
+  Leverage ratio (%)                            0.120
+  Non-performing loan ratio (%)                 0.103
+  Commercial real estate (% of loans)           0.073
+  CET1 capital ratio (%)                        0.055
+  Return on assets (%)                          0.044
+  Loan growth, year on year (%)                 0.031
+  Liquid assets (% of assets)                   0.027
+  Wholesale funding (% of funding)              0.017
+  Cost to income ratio (%)                      0.002
+  Deposit outflow, last quarter (%)             -0.002
+
+Calibration on test (predicted against actual, by fifths):
+    60 banks   mean predicted 0.003   actual failure rate 0.000
+    60 banks   mean predicted 0.014   actual failure rate 0.017
+    60 banks   mean predicted 0.042   actual failure rate 0.017
+    60 banks   mean predicted 0.133   actual failure rate 0.117
+    60 banks   mean predicted 0.596   actual failure rate 0.617
+
+Saved model to /home/hatch/workspace/goals/remote-writer-and-ai-training-job-applications/files/bank-failure-prediction/models/model.joblib and metrics to /home/hatch/workspace/goals/remote-writer-and-ai-training-job-applications/files/bank-failure-prediction/models/metrics.json.

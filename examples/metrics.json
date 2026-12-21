@@ -1,0 +1,183 @@
+{
+  "banks_total": 1500,
+  "failures_total": 230,
+  "failure_rate": 0.1533,
+  "split": {
+    "train": 900,
+    "validation": 300,
+    "test": 300
+  },
+  "candidates": {
+    "logistic_regression": {
+      "cv_pr_auc_mean": 0.8014,
+      "cv_pr_auc_std": 0.048,
+      "validation": {
+        "roc_auc": 0.9446,
+        "pr_auc": 0.8132,
+        "brier": 0.0634
+      },
+      "best_params": {
+        "C": 3.0
+      }
+    },
+    "random_forest": {
+      "cv_pr_auc_mean": 0.761,
+      "cv_pr_auc_std": 0.0507,
+      "validation": {
+        "roc_auc": 0.9246,
+        "pr_auc": 0.7592,
+        "brier": 0.0727
+      }
+    },
+    "gradient_boosting": {
+      "cv_pr_auc_mean": 0.7534,
+      "cv_pr_auc_std": 0.0616,
+      "validation": {
+        "roc_auc": 0.9125,
+        "pr_auc": 0.6995,
+        "brier": 0.0876
+      }
+    }
+  },
+  "winner": "logistic_regression",
+  "winner_refit_on": "train plus validation",
+  "alert_threshold_from_validation": 0.28,
+  "validation_at_threshold": {
+    "threshold": 0.28,
+    "precision": 0.7805,
+    "recall": 0.6957,
+    "f1": 0.7356,
+    "true_positives": 32,
+    "false_positives": 9,
+    "false_negatives": 14,
+    "true_negatives": 245
+  },
+  "test": {
+    "roc_auc": 0.9469,
+    "pr_auc": 0.857,
+    "brier": 0.0529
+  },
+  "test_at_threshold": {
+    "threshold": 0.28,
+    "precision": 0.6792,
+    "recall": 0.7826,
+    "f1": 0.7273,
+    "true_positives": 36,
+    "false_positives": 17,
+    "false_negatives": 10,
+    "true_negatives": 237
+  },
+  "test_at_0_5": {
+    "threshold": 0.5,
+    "precision": 0.8857,
+    "recall": 0.6739,
+    "f1": 0.7654,
+    "true_positives": 31,
+    "false_positives": 4,
+    "false_negatives": 15,
+    "true_negatives": 250
+  },
+  "test_baseline": {
+    "pr_auc_of_always_prevalence": 0.1533,
+    "brier_of_always_prevalence": 0.1298,
+    "accuracy_of_always_survives": 0.8467
+  },
+  "test_calibration_bins": [
+    {
+      "bin": 1,
+      "banks": 60,
+      "mean_predicted": 0.003,
+      "actual_failure_rate": 0.0
+    },
+    {
+      "bin": 2,
+      "banks": 60,
+      "mean_predicted": 0.0141,
+      "actual_failure_rate": 0.0167
+    },
+    {
+      "bin": 3,
+      "banks": 60,
+      "mean_predicted": 0.0422,
+      "actual_failure_rate": 0.0167
+    },
+    {
+      "bin": 4,
+      "banks": 60,
+      "mean_predicted": 0.1327,
+      "actual_failure_rate": 0.1167
+    },
+    {
+      "bin": 5,
+      "banks": 60,
+      "mean_predicted": 0.5955,
+      "actual_failure_rate": 0.6167
+    }
+  ],
+  "permutation_importance_validation": [
+    {
+      "feature": "leverage_ratio_pct",
+      "pr_auc_drop": 0.1198
+    },
+    {
+      "feature": "npl_ratio_pct",
+      "pr_auc_drop": 0.1034
+    },
+    {
+      "feature": "cre_exposure_pct",
+      "pr_auc_drop": 0.0732
+    },
+    {
+      "feature": "cet1_ratio_pct",
+      "pr_auc_drop": 0.0553
+    },
+    {
+      "feature": "roa_pct",
+      "pr_auc_drop": 0.0439
+    },
+    {
+      "feature": "loan_growth_pct",
+      "pr_auc_drop": 0.0312
+    },
+    {
+      "feature": "liquid_assets_pct",
+      "pr_auc_drop": 0.027
+    },
+    {
+      "feature": "wholesale_funding_pct",
+      "pr_auc_drop": 0.0171
+    },
+    {
+      "feature": "cost_income_pct",
+      "pr_auc_drop": 0.002
+    },
+    {
+      "feature": "deposit_outflow_pct",
+      "pr_auc_drop": -0.0016
+    }
+  ],
+  "feature_medians_train_val": {
+    "cet1_ratio_pct": 12.03,
+    "leverage_ratio_pct": 6.22,
+    "npl_ratio_pct": 2.05,
+    "loan_growth_pct": 5.62,
+    "deposit_outflow_pct": 0.03,
+    "liquid_assets_pct": 21.84,
+    "roa_pct": 0.93,
+    "cost_income_pct": 57.73,
+    "wholesale_funding_pct": 17.63,
+    "cre_exposure_pct": 17.41
+  },
+  "feature_scales_train_val": {
+    "cet1_ratio_pct": 2.67,
+    "leverage_ratio_pct": 1.8,
+    "npl_ratio_pct": 2.02,
+    "loan_growth_pct": 8.85,
+    "deposit_outflow_pct": 4.26,
+    "liquid_assets_pct": 8.48,
+    "roa_pct": 0.81,
+    "cost_income_pct": 10.71,
+    "wholesale_funding_pct": 11.84,
+    "cre_exposure_pct": 10.62
+  }
+}
